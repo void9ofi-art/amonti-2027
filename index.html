@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — وحيدتي أمونتي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy-dark: #160308;
+      --burgundy-mid: #24040c;
+      --burgundy-glow: #3a0814;
+      --rose-soft: #ffd6e0;
+      --gold: #f3cf7a;
+      --gold-deep: #c9963b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, var(--burgundy-glow) 0%, var(--burgundy-mid) 52%, var(--burgundy-dark) 100%);
+      color: var(--rose-soft);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .font-poem {
+      font-family: 'Amiri', Georgia, serif;
+    }
+
+    .font-calligraphy {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+    }
+
+    .glass-card {
+      background: linear-gradient(160deg, rgba(58, 8, 20, 0.72), rgba(22, 3, 8, 0.84));
+      border: 1px solid rgba(243, 207, 122, 0.34);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 214, 224, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #fbe29f 0%, var(--gold) 48%, var(--gold-deep) 100%);
+      color: #24040c;
+      box-shadow: 0 10px 28px rgba(243, 207, 122, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .gold-btn:hover, .gold-btn:active {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 14px 34px rgba(243, 207, 122, 0.42);
+      filter: brightness(1.04);
+    }
+
+    .rose-btn {
+      background: rgba(255, 214, 224, 0.09);
+      border: 1px solid rgba(255, 214, 224, 0.35);
+      color: var(--rose-soft);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rose-btn:hover, .rose-btn:active {
+      background: rgba(255, 214, 224, 0.16);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .glow-gold {
+      text-shadow:
+        0 0 14px rgba(243, 207, 122, 0.55),
+        0 0 34px rgba(243, 207, 122, 0.28);
+    }
+
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-anim {
+      animation: revealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(243, 207, 122, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(243, 207, 122, 0);
+      }
+    }
+
+    .pulse-gold {
+      animation: pulseRing 2.6s infinite;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-[#f3cf7a] selection:text-[#24040c]">
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+  <main class="relative z-10 mx-auto flex min-h-screen w-full max-w-2xl flex-col justify-center px-4 py-10 sm:px-6">
+    <section id="introScreen" class="glass-card reveal-anim rounded-3xl px-6 py-12 text-center sm:px-10 sm:py-16">
+      <div class="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#f3cf7a]/40 bg-[#f3cf7a]/10 px-4 py-1.5 text-sm font-semibold tracking-wide text-[#f3cf7a]">
+        <span>✦</span>
+        <span>رأس السنة 2027</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-calligraphy glow-gold mb-4 text-5xl font-bold text-[#f3cf7a] sm:text-6xl">
+        إلى أمونتي
+      </h1>
+
+      <p class="mx-auto mb-9 max-w-md text-base leading-relaxed text-[#ffd6e0]/90 sm:text-lg">
+        ليلةٌ جديدة تبدأ بنورك، ورسالة صغيرة خُبّئت لكِ لتُفتح بلمسةٍ واحدة.
+      </p>
+
+      <button
+        id="startBtn"
+        type="button"
+        class="gold-btn pulse-gold inline-flex items-center justify-center gap-2.5 rounded-full px-9 py-4 text-lg font-bold"
+      >
+        <span>ابدئي المفاجأة</span>
+        <span aria-hidden="true">✨</span>
+      </button>
+    </section>
+
+    <section id="surpriseContent" class="hidden space-y-6">
+      <div class="glass-card reveal-anim rounded-3xl p-6 text-center sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#f3cf7a]/85 sm:text-sm">
+          حكايتنا المستمرة
+        </p>
+        <div id="monthsCounter" class="glow-gold mt-2 text-2xl font-bold text-[#f3cf7a] sm:text-3xl">
+          معاً منذ أكتوبر 2025
+        </div>
+        <p id="monthsDetail" class="mt-2 text-sm text-[#ffd6e0]/80">
+          كل شهرٍ مرّ كان أجمل لأنكِ فيه.
+        </p>
+      </div>
+
+      <div class="glass-card reveal-anim rounded-3xl p-6 text-center sm:p-8">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-[#f3cf7a] sm:text-xl">موسيقى اللحظة</h2>
+          <p class="mt-1 text-sm text-[#ffd6e0]/80">
+            شغّلي نغمةً هادئة هنا، أو افتحي أغنيتنا مباشرة على يوتيوب.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center gap-3.5">
+          <a
+            id="youtubeSearchLink"
+            href="https://www.youtube.com/results?search_query=%D8%AD%D8%B3%D9%8A%D9%86+%D8%A7%D9%84%D8%BA%D8%B2%D8%A7%D9%84+%D9%83%D9%84+%D8%B9%D8%A7%D9%85+%D8%AA%D8%A8%D9%82%D9%89+%D8%A7%D9%84%D9%8A"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="gold-btn flex w-full max-w-md items-center justify-center gap-2.5 rounded-full px-6 py-4 text-base font-bold sm:text-lg"
+          >
+            <span aria-hidden="true">♪</span>
+            <span>حسين الغزال — كل عام تبقى إلي (يوتيوب)</span>
+          </a>
+
+          <button
+            id="ambientToggleBtn"
+            type="button"
+            class="rose-btn inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+          >
+            <span id="ambientIcon" aria-hidden="true">🎧</span>
+            <span id="ambientLabel">تشغيل نغمة هادئة</span>
+          </button>
+        </div>
+      </div>
+
+      <article class="glass-card reveal-anim rounded-3xl p-6 text-center sm:p-9">
+        <h2 class="font-calligraphy glow-gold mb-5 text-3xl font-bold text-[#f3cf7a] sm:text-4xl">
+          إلى وحيدتي
+        </h2>
+        <div class="font-poem space-y-5 text-xl leading-[2.15] text-[#ffe9ef] sm:text-2xl">
+          <p>
+            أَنِيرِي مَكَانَ الْبَدْرِ إِنْ أَفَلَ الْبَدْرُ<br />
+            وَقُومِي مَقَامَ الشَّمْسِ مَا اسْتَأْخَرَ الْفَجْرُ
+          </p>
+          <p>
+            فَفِيكِ مِنَ الشَّمْسِ الْمُنِيرَةِ ضَوْءُهَا<br />
+            وَلَيْسَ لَهَا مِنْكِ التَّبَسُّمُ وَالثَّغْرُ
+          </p>
+          <p>
+            بَلَى لَكِ نُورُ الشَّمْسِ وَالْبَدْرِ كُلُّهُ<br />
+            وَلَا حَمَلَتْ عَيْنَيْكِ شَمْسٌ وَلَا بَدْرُ
+          </p>
+        </div>
+      </article>
+
+      <section class="glass-card reveal-anim rounded-3xl p-6 text-right sm:p-9">
+        <h2 class="mb-4 text-center text-lg font-bold text-[#f3cf7a] sm:text-xl">
+          رسالة عام 2027
+        </h2>
+        <div class="space-y-4 text-base leading-[2] text-[#ffd6e0]/95 sm:text-lg">
+          <p>
+            لا أعرف ماذا تخبّئ لنا الأيام القادمة، لكنني أعرف أنني أريدكِ، أريدكِ أن تشاركيني كل ما ينتظرني.
+          </p>
+          <p>
+            أريد أن نصنع معاً ذكرياتٍ لا تُنسى، وأن تمتلئ أيامنا بلحظاتٍ جميلة تبقى في القلب مهما مرّ الزمن.
+          </p>
+          <p>
+            وفي بداية هذا العام، لا أريد أن أعدكِ بأن كل شيء سيكون مثالياً، بل أعدكِ أن أبذل جهدي دائماً لأكون الشخص الذي يستحق قلبكِ ووفاءكِ.
+          </p>
+          <p>
+            كل عام وأنتِ أجمل أقداري، وأتمنى أن تكون أعوامنا القادمة مليئةً بنا وبكل ما نتمنّاه.
+          </p>
+        </div>
+      </section>
+
+      <footer class="glass-card reveal-anim rounded-3xl px-6 py-9 text-center sm:px-10">
+        <div class="font-calligraphy glow-gold text-4xl font-bold text-[#f3cf7a] sm:text-5xl">
+          وحيدتي أمونتي
+        </div>
+        <p class="mt-3 text-sm text-[#ffd6e0]/80">
+          2027 — بدايةٌ أبهى بوجودكِ.
+        </p>
+
+        <button
+          id="burstBtn"
+          type="button"
+          class="gold-btn mt-6 inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-bold"
+        >
+          <span aria-hidden="true">💛</span>
+          <span>أطلقي قلوباً ونجوماً ذهبية</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function updateMonthsCounter() {
+        const startDate = new Date(2025, 9, 1);
+        const now = new Date();
+        const rawMonths =
+          (now.getFullYear() - startDate.getFullYear()) * 12 +
+          (now.getMonth() - startDate.getMonth());
+        const months = Math.max(0, rawMonths);
+
+        const counterEl = document.getElementById('monthsCounter');
+        const detailEl = document.getElementById('monthsDetail');
+
+        let label = `${months} أشهر`;
+        if (months === 0) label = 'أقل من شهر';
+        else if (months === 1) label = 'شهر واحد';
+        else if (months === 2) label = 'شهران';
+        else if (months >= 3 && months <= 10) label = `${months} أشهر`;
+        else label = `${months} شهراً`;
+
+        counterEl.textContent = `معاً منذ أكتوبر 2025 — ${label}`;
+        detailEl.textContent =
+          months > 0
+            ? `عامٌ وأكثر من الدفء والسكينة، والقادم أجمل بإذن الله.`
+            : `بداية حكايةٍ لا تشبه غيرها.`;
+      }
+      updateMonthsCounter();
+
+      let audioCtx = null;
+      let ambientTimer = null;
+      let isAmbientPlaying = false;
+      let noteIndex = 0;
+      const ambientNotes = [261.63, 329.63, 392.0, 493.88, 523.25, 392.0, 329.63];
+
+      function scheduleAmbientNote() {
+        if (!isAmbientPlaying || !audioCtx) return;
+
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(ambientNotes[noteIndex % ambientNotes.length], now);
+          noteIndex += 1;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.35);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 2.5);
+
+          ambientTimer = window.setTimeout(scheduleAmbientNote, 1850);
+        } catch (err) {
+          stopAmbientTone();
+        }
+      }
+
+      async function startAmbientTone() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+          }
+
+          isAmbientPlaying = true;
+          document.getElementById('ambientLabel').textContent = 'إيقاف النغمة الهادئة';
+          document.getElementById('ambientIcon').textContent = '⏸️';
+          scheduleAmbientNote();
+        } catch (err) {
+          // Audio may be unavailable or blocked by the browser.
+        }
+      }
+
+      function stopAmbientTone() {
+        isAmbientPlaying = false;
+        if (ambientTimer) {
+          clearTimeout(ambientTimer);
+          ambientTimer = null;
+        }
+        document.getElementById('ambientLabel').textContent = 'تشغيل نغمة هادئة';
+        document.getElementById('ambientIcon').textContent = '🎧';
+      }
+
+      function toggleAmbientTone() {
+        if (isAmbientPlaying) {
+          stopAmbientTone();
+        } else {
+          startAmbientTone();
+        }
+      }
+
+      const canvas = document.getElementById('skyCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let floaters = [];
+      let bursts = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const starCount = Math.min(130, Math.floor((width * height) / 8500));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.8 + 0.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.025 + 0.008,
+          isGold: Math.random() > 0.35
+        }));
+
+        const floaterCount = Math.min(22, Math.floor(width / 45) + 8);
+        floaters = Array.from({ length: floaterCount }, () => createFloater(Math.random() * height));
+      }
+
+      function createFloater(startY) {
+        return {
+          x: Math.random() * width,
+          y: startY !== undefined ? startY : height + 24,
+          size: Math.random() * 9 + 7,
+          speedY: Math.random() * 0.55 + 0.25,
+          drift: (Math.random() - 0.5) * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.45 + 0.18,
+          isHeart: Math.random() > 0.32
+        };
+      }
+
+      function drawHeart(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(x, y + topCurveHeight);
+        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.2, x, y + size);
+        ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.2, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSparkle(x, y, size, color, alpha, rotation) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.lineTo(0, -size);
+          ctx.quadraticCurveTo(0, 0, size * 0.32, 0);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function launchBurst(originX, originY) {
+        const cx = originX || width * 0.5;
+        const cy = originY || height * 0.65;
+        const count = 48;
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const speed = Math.random() * 5.2 + 1.8;
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.6,
+            size: Math.random() * 11 + 6,
+            alpha: 1,
+            decay: Math.random() * 0.014 + 0.01,
+            rotation: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.12,
+            isHeart: i % 2 === 0,
+            color: i % 3 === 0 ? '#ffd6e0' : '#f3cf7a'
+          });
+        }
+      }
+
+      function animateSky() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.isGold ? '#f3cf7a' : '#ffd6e0';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = 0; i < floaters.length; i++) {
+          const f = floaters[i];
+          f.y -= f.speedY;
+          f.phase += 0.02;
+          f.x += f.drift + Math.sin(f.phase) * 0.25;
+
+          if (f.y < -30) {
+            floaters[i] = createFloater(height + 20);
+            continue;
+          }
+
+          if (f.isHeart) {
+            drawHeart(f.x, f.y, f.size, '#ffd6e0', f.alpha * 0.72);
+          } else {
+            drawSparkle(f.x, f.y, f.size * 0.7, '#f3cf7a', f.alpha * 0.85, f.phase);
+          }
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.08;
+          b.vx *= 0.985;
+          b.rotation += b.vRot;
+          b.alpha -= b.decay;
+
+          if (b.alpha <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+
+          if (b.isHeart) {
+            drawHeart(b.x, b.y, b.size, b.color, b.alpha);
+          } else {
+            drawSparkle(b.x, b.y, b.size * 0.85, b.color, b.alpha, b.rotation);
+          }
+        }
+
+        requestAnimationFrame(animateSky);
+      }
+
+      document.getElementById('startBtn').addEventListener('click', () => {
+        document.getElementById('introScreen').classList.add('hidden');
+        const content = document.getElementById('surpriseContent');
+        content.classList.remove('hidden');
+        launchBurst(width * 0.5, height * 0.45);
+        startAmbientTone();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('ambientToggleBtn').addEventListener('click', toggleAmbientTone);
+
+      document.getElementById('burstBtn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        launchBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        animateSky();
+      });
+    })();
+  </script>
+</body>
+</html>
